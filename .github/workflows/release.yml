@@ -40,7 +40,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup .NET 8 SDK
-        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: '8.0.x'
 
@@ -198,7 +198,7 @@ jobs:
         run: python scripts/verify_release.py --tag "$TAG" --zip dist/jellyfin-discord-rich-presence.zip --repo "$REPO"
 
       - name: Commit verified manifest and release notes
-        uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7.2.1
+        uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
         with:
           branch: main
           commit_message: 'chore(release): record verified checksums for ${{ needs.build.outputs.tag }} [skip ci]'
